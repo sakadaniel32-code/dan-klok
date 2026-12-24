@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dan Klok — Practical guides for specific problems</title>
+<meta name="description" content="Dan Klok writes short, practical guides. Each one picks a specific problem and stays on it until all that is left is what to do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F1EA;
+    --ink:#141414;
+    --accent:#1F6F54;
+    --muted:#5C5850;
+    --line:#D9D4C8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  header.site{
+    position:sticky;top:0;z-index:10;
+    background:rgba(244,241,234,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .wordmark{font-weight:700;font-size:1.05rem;letter-spacing:.02em;text-decoration:none;}
+  .wordmark span{color:var(--accent);}
+  nav.main a{
+    text-decoration:none;font-size:.92rem;font-weight:500;color:var(--muted);
+    margin-left:28px;
+  }
+  nav.main a:hover{color:var(--ink);}
+
+  .hero{padding:96px 0 72px;}
+  .kicker{
+    display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin-bottom:20px;
+  }
+  h1{
+    font-size:clamp(2.4rem,6.5vw,4.2rem);
+    line-height:1.05;font-weight:700;letter-spacing:-.02em;max-width:14ch;
+  }
+  .hero p.lede{
+    margin-top:24px;font-size:1.15rem;color:var(--muted);max-width:44ch;
+  }
+  .hero .cta{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    display:inline-block;padding:14px 28px;border-radius:999px;
+    background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;font-size:.95rem;
+    transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn.accent{background:var(--accent);}
+  .hero-meta{font-size:.9rem;color:var(--muted);}
+
+  .clock{position:absolute;right:0;top:0;opacity:.9;}
+  @media (max-width:880px){.clock{display:none;}}
+  .hero-wrap{position:relative;}
+
+  section{padding:72px 0;border-top:1px solid var(--line);}
+  .section-label{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:16px;}
+  h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;letter-spacing:-.01em;margin-bottom:20px;}
+
+  .principles{list-style:none;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+  .principles li{
+    background:#FBF9F4;border:1px solid var(--line);border-radius:14px;padding:24px;
+  }
+  .principles b{display:block;font-size:1.02rem;margin-bottom:6px;}
+  .principles span{font-size:.95rem;color:var(--muted);}
+
+  .book{
+    display:flex;gap:32px;align-items:center;background:#FBF9F4;
+    border:1px solid var(--line);border-radius:16px;padding:28px;flex-wrap:wrap;
+  }
+  .cover{
+    width:150px;height:212px;border-radius:6px;flex-shrink:0;
+    background:var(--ink);color:var(--paper);
+    display:flex;flex-direction:column;justify-content:space-between;padding:18px;
+    box-shadow:6px 6px 0 var(--line);
+  }
+  .cover .c-kicker{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#B9B4A6;}
+  .cover .c-title{font-weight:700;font-size:1.15rem;line-height:1.2;}
+  .cover .c-author{font-size:.75rem;color:#B9B4A6;}
+  .book-info{flex:1;min-width:260px;}
+  .book-info h3{font-size:1.35rem;margin-bottom:4px;}
+  .book-info .subtitle{color:var(--muted);font-size:.95rem;margin-bottom:14px;}
+  .book-info p{font-size:.98rem;margin-bottom:20px;max-width:52ch;}
+  .soon{margin-top:20px;font-size:.9rem;color:var(--muted);}
+
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{margin-bottom:18px;font-size:1.02rem;}
+  .about-grid p:last-child{margin-bottom:0;}
+  .pull{
+    font-size:1.05rem;color:var(--muted);
+    border-left:3px solid var(--accent);padding-left:18px;
+  }
+
+  footer.site{border-top:1px solid var(--line);padding:32px 0;font-size:.88rem;color:var(--muted);}
+  footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  footer.site a{color:var(--muted);text-decoration:none;margin-left:20px;}
+  footer.site a:hover{color:var(--ink);}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="/">Dan Klok<span>.</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="#books">Books</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero-wrap">
+    <div class="clock" aria-hidden="true">
+      <svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="70" fill="none" stroke="#141414" stroke-width="2.5"/>
+        <line id="hand-h" x1="75" y1="75" x2="75" y2="40" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+        <line id="hand-m" x1="75" y1="75" x2="75" y2="26" stroke="#1F6F54" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="75" cy="75" r="4" fill="#141414"/>
+      </svg>
+    </div>
+    <section class="hero">
+      <div class="wrap">
+        <span class="kicker">Book Klok</span>
+        <h1>Practical guides for specific problems.</h1>
+        <p class="lede">Short books that pick one problem and stay on it until all that&rsquo;s left is what to do.</p>
+        <div class="cta">
+          <a class="btn accent" href="#books">See the books</a>
+          <span class="hero-meta">Written to be finished in one sitting.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="books">
+    <div class="wrap">
+      <span class="section-label">Books</span>
+      <h2>One problem per book.</h2>
+      <div class="book">
+        <div class="cover" role="img" aria-label="Book cover: Take Back Your Day by Dan Klok">
+          <span class="c-kicker">A Klok Guide</span>
+          <span class="c-title">Take Back Your&nbsp;Day</span>
+          <span class="c-author">Dan Klok</span>
+        </div>
+        <div class="book-info">
+          <h3>Take Back Your Day</h3>
+          <p class="subtitle">The practical guide to taking control of your time, focus, and productivity.</p>
+          <p>For people whose days keep disappearing into other people&rsquo;s priorities. No 5am routines, no hustle sermons, just things you can actually do on a normal Tuesday.</p>
+          <a class="btn" href="https://selar.com/m/thedesyner" rel="noopener">Get the book</a>
+        </div>
+      </div>
+      <p class="soon">More guides are on the way. Each one goes after a single problem, start to finish.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <span class="section-label">About</span>
+      <h2>Written by Dan Klok</h2>
+      <div class="about-grid">
+        <div>
+          <p>Dan Klok writes short, practical guides. Each one picks a specific problem and stays on it until all that&rsquo;s left is what to do.</p>
+          <p>No theory marathons. No borrowed routines that only work if your life is already perfect. The books are built around what a reader can actually start doing the same day, on an ordinary Tuesday, with the energy they already have.</p>
+        </div>
+        <div class="pull">
+          <p>The promise is simple: you finish a Klok guide knowing exactly what to do next, and why it works. Everything else is left out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>&copy; 2026 Book Klok</span>
+    <span>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var h=document.getElementById('hand-h'), m=document.getElementById('hand-m');
+    function tick(){
+      var d=new Date(), mins=d.getMinutes()+d.getSeconds()/60, hrs=(d.getHours()%12)+mins/60;
+      m.setAttribute('transform','rotate('+(mins*6)+' 75 75)');
+      h.setAttribute('transform','rotate('+(hrs*30)+' 75 75)');
+    }
+    tick(); setInterval(tick,1000);
+  })();
+</script>
+</body>
+</html>
